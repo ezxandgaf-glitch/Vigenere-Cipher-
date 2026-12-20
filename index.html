@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive educational project exploring the Vigenère cipher, its algorithm, attacks, limitations and historical applications.">
+  <title>Vigenère Lab — Interactive Cryptography</title>
+  <meta name="theme-color" content="#080b1c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="ambient ambient-three"></div><div class="grid-overlay" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">V</span><span>VIGENÈRE<span class="brand-light"> LAB</span></span></a>
+    <nav id="nav">
+      <a href="#overview">Overview</a><a href="#lab">Cipher Lab</a><a href="#algorithm">Algorithm</a><a href="#security">Security</a><a href="#applications">Applications</a>
+    </nav>
+    <a class="nav-cta" href="#lab">Try the cipher <span>↗</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">☰</button>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> INFORMATION SECURITY · INTERACTIVE PROJECT</div>
+        <h1>One message.<br><span>Many alphabets.</span></h1>
+        <div class="roll-table-wrap" aria-label="Project team roll number table">
+          <table class="roll-table">
+            <caption>PROJECT TEAM — ROLL NUMBERS</caption>
+            <thead><tr><th scope="col">S. No.</th><th scope="col">Roll No.</th><th scope="col">Student Name</th></tr></thead>
+            <tbody>
+              <tr><td>01</td><td class="roll-number">25011598-138</td><td class="student-name">Ezzan Abbas</td></tr>
+              <tr><td>02</td><td class="roll-number">25011598-113</td><td class="student-name">Raja Rehan</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hero-lead">Explore the Vigenère cipher — the historical polyalphabetic substitution technique that made cryptanalysis rethink the alphabet.</p>
+        <div class="hero-actions"><a class="button primary" href="#lab">Launch cipher lab <span>↗</span></a><a class="text-link" href="#algorithm">Understand the algorithm <span>↓</span></a></div>
+        <div class="hero-meta"><div><strong>16th century</strong><small>Historical origins</small></div><i></i><div><strong>Polyalphabetic</strong><small>Encryption method</small></div><i></i><div><strong>Educational</strong><small>Interactive demonstration</small></div></div>
+      </div>
+      <div class="hero-visual" aria-label="Decorative cipher visualization">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="cipher-card">
+          <div class="card-top"><span>ENCRYPTION MATRIX</span><span class="live-dot">● DEMO</span></div>
+          <div class="matrix" id="heroMatrix"></div>
+          <div class="matrix-caption"><span>PLAINTEXT</span><b>ATTACK AT DAWN</b></div>
+          <div class="matrix-caption"><span>KEY</span><b class="violet">LEMON</b></div>
+          <div class="matrix-caption"><span>CIPHERTEXT</span><b class="green">LXFOPV EF RNHR</b></div>
+        </div>
+        <div class="float-tag tag-top">01 / ENCODE</div><div class="float-tag tag-bottom">CLASSICAL CRYPTOGRAPHY</div>
+      </div>
+    </section>
+
+    <section class="stats section" id="overview">
+      <div class="stat"><strong>01</strong><span>Repeating-key<br>encryption</span></div><div class="stat"><strong>26</strong><span>Alphabet<br>shifts</span></div><div class="stat"><strong>02</strong><span>Core operations<br>encode / decode</span></div><div class="stat"><strong>∞</strong><span>Possible key<br>sequences</span></div>
+    </section>
+
+    <section class="section content-section" id="lab">
+      <div class="section-heading"><div><div class="eyebrow">01 — INTERACTIVE DEMONSTRATION</div><h2>Enter the <span>cipher lab.</span></h2></div><p>Type a message and a keyword to see how a repeating key transforms each letter. Spaces and punctuation are preserved.</p></div>
+      <div class="lab-grid">
+        <div class="panel lab-panel">
+          <div class="panel-heading"><div><span class="panel-icon">⌘</span><b>Message workspace</b></div><span class="status"><i></i> READY</span></div>
+          <label for="message">YOUR MESSAGE</label>
+          <textarea id="message" rows="4" placeholder="Enter a message...">ATTACK AT DAWN</textarea>
+          <div class="field-row"><div class="field-grow"><label for="key">SECRET KEY</label><input id="key" type="text" value="LEMON" maxlength="40" autocomplete="off" placeholder="Enter letters only"></div><div class="key-hint">A–Z only</div></div>
+          <div class="action-row"><button class="button primary" id="encryptBtn">Encrypt message <span>→</span></button><button class="button secondary" id="decryptBtn">Decrypt</button></div>
+          <p class="micro-note" id="inputStatus" aria-live="polite">Try the classic example: ATTACK AT DAWN with key LEMON.</p>
+        </div>
+        <div class="panel result-panel">
+          <div class="panel-heading"><div><span class="panel-icon result-icon">✳</span><b>Output</b></div><span class="result-label" id="resultType">ENCRYPTED TEXT</span></div>
+          <div class="result-output" id="result" aria-live="polite">LXFOPV EF RNHR</div>
+          <div class="result-bottom"><span id="resultDescription">Your ciphertext will appear here.</span><button class="copy-btn" id="copyBtn">Copy result ↗</button></div>
+          <div class="divider"></div>
+          <div class="mini-title">LETTER-BY-LETTER BREAKDOWN</div>
+          <div class="steps" id="steps"><span class="step-chip"><b>A</b><small>+11</small><strong>L</strong></span><span class="step-chip"><b>T</b><small>+4</small><strong>X</strong></span><span class="step-chip"><b>T</b><small>+12</small><strong>F</strong></span><span class="step-chip"><b>A</b><small>+14</small><strong>O</strong></span><span class="step-chip"><b>C</b><small>+13</small><strong>P</strong></span><span class="step-chip"><b>K</b><small>+4</small><strong>O</strong></span></div>
+          <p class="micro-note">Each key letter determines a shift: A = 0, B = 1, …, Z = 25.</p>
+        </div>
+      </div>
+      <div class="formula-strip"><span>ENCRYPTION</span><code>C = (P + K) mod 26</code><span class="formula-divider"></span><span>DECRYPTION</span><code>P = (C − K + 26) mod 26</code></div>
+    </section>
+
+    <section class="section content-section" id="algorithm">
+      <div class="section-heading"><div><div class="eyebrow">02 — HOW IT WORKS</div><h2>A key that <span>keeps shifting.</span></h2></div><p>Unlike a Caesar cipher's single fixed shift, Vigenère uses a sequence of shifts determined by a repeating keyword.</p></div>
+      <div class="explain-grid">
+        <article class="info-card"><div class="number">01</div><h3>Choose a keyword</h3><p>Select a keyword such as <b>LEMON</b>. Each letter represents a shift from 0 to 25.</p><div class="letter-row"><span>L</span><span>E</span><span>M</span><span>O</span><span>N</span></div></article>
+        <article class="info-card"><div class="number">02</div><h3>Repeat the key</h3><p>Repeat the keyword beneath the message, using key letters only for alphabetic characters.</p><div class="code-example"><small>MESSAGE</small><b>ATTACKATDAWN</b><small>REPEATED KEY</small><b class="violet">LEMONLEMONLE</b></div></article>
+        <article class="info-card"><div class="number">03</div><h3>Shift each letter</h3><p>Convert letters to numbers, add the key shift, and wrap around the alphabet using modulo 26.</p><div class="shift-example"><span>A</span><b>+</b><span class="violet">L</span><b>=</b><span class="green">L</span></div></article>
+      </div>
+      <div class="example-panel"><div><div class="eyebrow">WORKED EXAMPLE</div><h3>From plaintext to ciphertext</h3><p>Using the message <b>ATTACKATDAWN</b> and key <b>LEMON</b>:</p></div><div class="example-table"><div><small>PLAINTEXT</small><strong>ATTACKATDAWN</strong></div><div><small>KEY (REPEATED)</small><strong class="violet">LEMONLEMONLE</strong></div><div><small>CIPHERTEXT</small><strong class="green">LXFOPVEFRNHR</strong></div></div></div>
+      <div class="note-box"><span>ⓘ</span><p><b>Historical note:</b> The cipher is commonly associated with Blaise de Vigenère, although related polyalphabetic ideas appeared earlier. It is often called “le chiffre indéchiffrable” in historical accounts, but it is not secure by modern standards.</p></div>
+    </section>
+
+    <section class="section content-section security-section" id="security">
+      <div class="section-heading"><div><div class="eyebrow">03 — SECURITY ANALYSIS</div><h2>Strengths, weaknesses <span>& attacks.</span></h2></div><p>Understanding how a cipher can fail is just as important as understanding how it encrypts.</p></div>
+      <div class="security-grid">
+        <article class="security-card"><div class="security-symbol">⌕</div><span class="card-kicker">ATTACK 01</span><h3>Brute-force search</h3><p>An attacker tries possible keys until readable plaintext appears. Short or predictable keys make the search easier.</p><div class="defense"><b>COUNTERMEASURE</b><span>Historically, use a longer, less predictable key. For real security, use modern authenticated encryption.</span></div></article>
+        <article class="security-card"><div class="security-symbol">▥</div><span class="card-kicker">ATTACK 02</span><h3>Frequency analysis</h3><p>Repeated key patterns can cause the same plaintext letters to encrypt similarly at matching key positions. Statistical patterns may remain.</p><div class="defense"><b>COUNTERMEASURE</b><span>Avoid repeated-key classical schemes for sensitive data; use vetted modern cryptography.</span></div></article>
+        <article class="security-card"><div class="security-symbol">⌁</div><span class="card-kicker">ATTACK 03</span><h3>Kasiski examination</h3><p>Repeated ciphertext sequences and their distances can provide clues about a repeating key's length.</p><div class="defense"><b>COUNTERMEASURE</b><span>Do not reuse a short repeating key. Modern encryption avoids this construction.</span></div></article>
+        <article class="security-card"><div class="security-symbol">◉</div><span class="card-kicker">ATTACK 04</span><h3>Known-plaintext attack</h3><p>If an attacker knows some plaintext and its matching ciphertext, they can derive corresponding key information and may recover a repeating key.</p><div class="defense"><b>COUNTERMEASURE</b><span>Do not rely on secrecy of the algorithm or reuse weak keys; use modern cryptographic protocols.</span></div></article>
+      </div>
+      <div class="limitations"><div><div class="eyebrow">LIMITATIONS</div><h3>Why Vigenère is not used for modern data protection</h3></div><ul><li>Repeating keys create exploitable statistical patterns.</li><li>Short keys can be searched or guessed.</li><li>It does not provide message integrity or authentication.</li><li>It is vulnerable to established classical cryptanalysis techniques.</li></ul></div>
+    </section>
+
+    <section class="section content-section" id="applications">
+      <div class="section-heading"><div><div class="eyebrow">04 — CONTEXT & APPLICATIONS</div><h2>From history to <span>today.</span></h2></div><p>The Vigenère cipher is important in the history of cryptography and remains useful for learning core security concepts.</p></div>
+      <div class="application-grid">
+        <article class="application-card"><span class="app-icon">⌛</span><h3>Historical correspondence</h3><p>Historically used to conceal written messages in diplomatic and military correspondence, though practices varied by period and user.</p></article>
+        <article class="application-card"><span class="app-icon">◎</span><h3>Cryptography education</h3><p>Used to teach substitution, key-based transformations, modular arithmetic and the evolution of cryptanalysis.</p></article>
+        <article class="application-card"><span class="app-icon">⌘</span><h3>Puzzles & demonstrations</h3><p>Appears in recreational cryptography, puzzle challenges and classroom demonstrations of classical encryption.</p></article>
+      </div>
+      <div class="modern-note"><div class="modern-icon">⚑</div><div><b>Modern security perspective</b><p>Vigenère is a historical teaching cipher, not a recommended real-world security tool. Modern systems use rigorously reviewed algorithms such as AES-GCM or ChaCha20-Poly1305 through trusted libraries and protocols.</p></div></div>
+    </section>
+
+  </main>
+
+  <footer><a class="brand" href="#home"><span class="brand-mark">V</span><span>VIGENÈRE<span class="brand-light"> LAB</span></span></a><p>INFORMATION SECURITY PROJECT · CLASSICAL CRYPTOGRAPHY</p><a href="#home">BACK TO TOP ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
